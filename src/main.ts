@@ -6,6 +6,7 @@ import {
   getSettingWithDefault,
   getTimeZone,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -135,6 +136,7 @@ function render(settings: Settings): void {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('meal-schedules-app')
   setupErrorHandling()
   setupTheme()
   const brandingAccent = () => getSetting<string>('screenly_color_accent')
